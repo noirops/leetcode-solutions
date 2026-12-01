@@ -1,16 +1,16 @@
 void moveZeroes(int* nums, int numsSize) {
-    int write = 0;
-    for (int read=0;read<numsSize;read++)
-    {
-        if (nums[read]!=0)
-        {
-            nums[write]=nums[read];
-            write++;
+    int position = 0;
+
+    for (int i = 0; i < numsSize; i++) {
+        if (nums[i] != 0) {
+            nums[position] = nums[i];
+            position++;
+
         }
     }
-    while (write<numsSize)
-    {
-        nums[write]=0;
-        write++;
+
+    while (position < numsSize) {
+        nums[position] = 0;
+        position++;
     }
 }

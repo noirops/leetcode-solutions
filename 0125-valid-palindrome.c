@@ -1,27 +1,28 @@
-bool isPalindrome(char* s) {
-    int left=0;
-    int right=(int)strlen(s)-1;
+#include <stdbool.h>
+#include <ctype.h>
+#include <string.h>
 
-    while (left<right)
-    {
-        if(!isalnum((unsigned char)s[left]))
-        {
+bool isPalindrome(char* s) {
+    int left = 0;
+
+    int right = strlen(s) - 1;
+
+    while (left < right) {
+        while (left < right && !isalnum(s[left])) {
             left++;
         }
-        else if (!isalnum((unsigned char)s[right]))
-        {
+        while (left < right && !isalnum(s[right])) {
             right--;
         }
-        else
-        {
-            if(tolower((unsigned char)s[left]) !=
-            tolower((unsigned char)s[right]))
-            {
-                return false;
-            }
-            left ++;
-            right--;
+
+        if (tolower(s[left]) != tolower(s[right])) {
+            return false;
+
         }
+
+        left++;
+        right--;
     }
+
     return true;
 }

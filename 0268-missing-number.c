@@ -1,10 +1,11 @@
 int missingNumber(int* nums, int numsSize) {
-    long long n=numsSize;
-    long long missing = n*(n+1)/2;
-    
-    for (int i = 0; i <numsSize; i++)
-    {
-        missing -=nums[i];
+    int expectedSum = numsSize * (numsSize + 1) / 2;
+    int actualSum = 0;
+
+    for (int i = 0; i < numsSize; i++) {
+        actualSum = actualSum + nums[i];
+
     }
-    return (int)missing;
+
+    return expectedSum - actualSum;
 }

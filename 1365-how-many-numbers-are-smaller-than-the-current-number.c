@@ -1,25 +1,23 @@
-/**
- * Note: The returned array must be malloced, assume caller calls free().
- */
+#include <stdlib.h>
+
 int* smallerNumbersThanCurrent(int* nums, int numsSize, int* returnSize) {
-    *returnSize=0;
-    int *answer=malloc(numsSize * sizeof *answer);
-    if (answer==NULL)
-    {
-        return NULL;
-    }
-    for (int i = 0 ; i < numsSize; i++)
-    {
-        int count=0;
-        for (int j=0; j<numsSize; j++)
-        {
-            if (nums[j]<nums[i])
-            {
+
+    int* answer = malloc(numsSize * sizeof(int));
+
+    for (int i = 0; i < numsSize; i++) {
+
+        int count = 0;
+
+        for (int j = 0; j < numsSize; j++) {
+            if (nums[j] < nums[i]) {
                 count++;
             }
         }
-        answer[i]=count;
+
+        answer[i] = count;
     }
-    *returnSize=numsSize;
+
+    *returnSize = numsSize;
     return answer;
+
 }
